@@ -211,14 +211,26 @@ export default function App() {
         scrollTrigger: { start: 0, end: "max", scrub: true }
       });
 
-      ScrollTrigger.batch(".reveal", {
-        start: "top 88%",
-        once: true,
-        onEnter: (els) =>
-          gsap.fromTo(els, { opacity: 0, y: 38 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true })
+      gsap.utils.toArray(".reveal").forEach((el, i) => {
+        const fromX = i % 2 === 0 ? -90 : 90;
+        gsap.fromTo(
+          el,
+          { opacity: 0, x: fromX, y: 0 },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 95%",
+              end: "top 58%",
+              scrub: 0.8
+            }
+          }
+        );
       });
-
-      gsap.utils.toArray(".count").forEach((el) => {
+gsap.utils.toArray(".count").forEach((el) => {
         const obj = { val: 0 };
         gsap.to(obj, {
           val: Number(el.dataset.value),
@@ -490,6 +502,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 

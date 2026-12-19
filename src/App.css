@@ -789,3 +789,6 @@ body {
   .footer .brand { justify-content: center !important; }
   .f-copy { text-align: center !important; }
 }
+
+.site, section { overflow-x: clip; }
+

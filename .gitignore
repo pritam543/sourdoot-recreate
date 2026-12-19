@@ -1,0 +1,8 @@
+﻿node_modules
+dist
+.vercel
+.env
+video-backup
+public/videos
+needed_code.txt
+files_list.txt
